@@ -1,0 +1,33 @@
+[package]
+name = "vorq"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Vector quantization for similarity search: binary, scalar, product, and optimized product quantization with SIMD acceleration"
+license = "MIT"
+repository = "https://github.com/leohenon/vorq"
+keywords = ["vector", "quantization", "simd", "embeddings", "similarity-search"]
+categories = ["algorithms", "science", "compression"]
+
+[features]
+default = []
+serde = ["dep:serde"]
+rayon = ["dep:rayon"]
+
+[dependencies]
+rand = "0.8"
+serde = { version = "1", features = ["derive"], optional = true }
+rayon = { version = "1.10", optional = true }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+rand_chacha = "0.3"
+approx = "0.5"
+
+[[bench]]
+name = "quantize"
+harness = false
+
+[[bench]]
+name = "search"
+harness = false
